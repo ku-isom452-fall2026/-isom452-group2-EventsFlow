@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
         events: "aukEventFlowEvents",
         bookings: "aukEventFlowBookings"
     };
+    let eventPendingDelete = null;
 
     function readList(key, fallback) {
         const saved = localStorage.getItem(key);
@@ -166,7 +167,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 const isFull = event.booked >= event.capacity;
                 return '<div class="col-md-4"><div class="card auk-card h-100">' +
                     '<div class="card-body p-4 d-flex flex-column">' +
-                    '<div class="d-flex justify-content-between align-items-start mb-3"><h4 class="card-title fw-bold m-0">' +
+                    '<div class="event-card-heading"><h4 class="card-title fw-bold m-0">' +
                     escapeHTML(event.title) + '</h4><span class="' + (isFull ? "badge-full" : "badge-available") + '">' +
                     (isFull ? "Full — Waitlist Active" : "Available") + '</span></div>' +
                     '<p class="mb-1 text-muted"><i class="bi bi-calendar3 me-2"></i>Date: ' + escapeHTML(event.date) + '</p>' +
@@ -354,8 +355,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 escapeHTML(event.booked) + '/' + escapeHTML(event.capacity) + '</p></div>' +
                 '<div class="d-flex gap-2"><button type="button" class="btn btn-outline-secondary btn-sm" data-edit-event="' +
                 eventId + '" data-bs-toggle="modal" data-bs-target="#editEventModal">Edit</button>' +
-                '<button type="button" class="btn btn-outline-danger btn-sm" data-delete-event="' +
-                eventId + '">Delete</button></div></div></div>';
+                '<button type="button" class="btn btn-outline-danger btn-sm" data-delete-event="' + eventId +
+                '" data-bs-toggle="modal" data-bs-target="#deleteEventModal">' +
+                'Delete</button></div></div></div>';
         }).join("");
         const count = document.querySelector("#publishedCount");
         if (count) {
@@ -383,18 +385,37 @@ document.addEventListener("DOMContentLoaded", function () {
         list.querySelectorAll("[data-delete-event]").forEach(function (button) {
             button.addEventListener("click", function () {
                 const event = events.find(function (item) { return item.id === button.dataset.deleteEvent; });
-                if (!event || !window.confirm('Delete "' + event.title + '"? Its bookings will also be removed.')) {
+                if (!event) {
                     return;
                 }
-                localStorage.setItem(storageKeys.events, JSON.stringify(events.filter(function (item) {
-                    return item.id !== event.id;
-                })));
-                localStorage.setItem(storageKeys.bookings, JSON.stringify(getBookings().filter(function (booking) {
-                    return booking.eventId !== event.id;
-                })));
-                showMessage(document.querySelector("#createEventMessage"), "Event was successfully deleted.", "success");
-                renderAdminEvents();
+                eventPendingDelete = event.id;
+                document.querySelector("#deleteEventTitle").textContent = event.title;
             });
+        });
+    }
+
+    const deleteEventModal = document.querySelector("#deleteEventModal");
+    const confirmDeleteButton = document.querySelector("#confirmDeleteEvent");
+    if (deleteEventModal && confirmDeleteButton) {
+        deleteEventModal.addEventListener("hidden.bs.modal", function () {
+            eventPendingDelete = null;
+        });
+        confirmDeleteButton.addEventListener("click", function () {
+            if (!eventPendingDelete) {
+                return;
+            }
+            const eventId = eventPendingDelete;
+            const events = getEvents();
+            localStorage.setItem(storageKeys.events, JSON.stringify(events.filter(function (event) {
+                return event.id !== eventId;
+            })));
+            localStorage.setItem(storageKeys.bookings, JSON.stringify(getBookings().filter(function (booking) {
+                return booking.eventId !== eventId;
+            })));
+            eventPendingDelete = null;
+            window.bootstrap.Modal.getOrCreateInstance(deleteEventModal).hide();
+            showMessage(document.querySelector("#createEventMessage"), "Event was successfully deleted.", "success");
+            renderAdminEvents();
         });
     }
 

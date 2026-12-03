@@ -37,9 +37,6 @@
                             <li class="nav-item" data-nav="admin" hidden>
                                 <a class="nav-link active" href="admin-dashboard.html">Admin Dashboard</a>
                             </li>
-                            <li class="nav-item" data-nav="admin" hidden>
-                                <a class="nav-link" href="admin-dashboard.html#create">Create Event</a>
-                            </li>
                         </ul>
                         <div class="d-flex align-items-center gap-2">
                             <a data-nav="signin" href="login.html" class="btn btn-auk-outline btn-sm">Sign In</a>
@@ -149,6 +146,25 @@
                             <button type="submit" class="btn btn-auk-maroon">Save Changes</button>
                         </div>
                     </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="deleteEventModal" tabindex="-1" aria-labelledby="deleteEventModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow">
+                    <div class="modal-header auk-modal-header">
+                        <h2 class="modal-title fs-5" id="deleteEventModalLabel">Delete Event?</h2>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-center py-4">
+                        <p class="mb-2">Are you sure you want to delete <strong id="deleteEventTitle"></strong>?</p>
+                        <p class="small text-muted mb-0">This will also remove its bookings.</p>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">No</button>
+                        <button type="button" class="btn btn-auk-gold" id="confirmDeleteEvent">Yes, Delete Event</button>
+                    </div>
                 </div>
             </div>
         </div>
