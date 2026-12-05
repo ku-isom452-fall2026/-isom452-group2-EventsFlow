@@ -21,7 +21,7 @@
                         <span class="auk-logo-badge">A</span>
                         <span>AUK Events</span>
                     </a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon"></span>
                     </button>
                     <div class="collapse navbar-collapse" id="navbarNav">
@@ -30,13 +30,19 @@
                                 <a class="nav-link" href="index.html">Home</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-white-50" href="events.html">Events</a>
+                                <a class="nav-link" href="events.html">Events</a>
+                            </li>
+                            <li class="nav-item" data-nav="bookings" hidden>
+                                <a class="nav-link" href="my-bookings.html">My Bookings</a>
+                            </li>
+                            <li class="nav-item" data-nav="admin" hidden>
+                                <a class="nav-link" href="admin-dashboard.html">Admin Dashboard</a>
                             </li>
                         </ul>
                         <div class="d-flex align-items-center gap-2">
-                            <span class="text-white me-2" style="cursor: pointer;"><i class="bi bi-moon-fill"></i></span>
-                            <a href="login.html" class="btn btn-auk-outline btn-sm">Sign In</a>
-                            <a href="login.html?tab=register" class="btn btn-auk-gold btn-sm">Sign Up</a>
+                            <a data-nav="signin" href="login.html" class="btn btn-auk-outline btn-sm">Sign In</a>
+                            <a data-nav="signup" href="login.html?tab=register" class="btn btn-auk-gold btn-sm">Sign Up</a>
+                            <a data-nav="signout" hidden href="index.html" class="btn btn-auk-gold btn-sm">Sign Out</a>
                         </div>
                     </div>
                 </div>
@@ -59,42 +65,26 @@
                         <div class="tab-content" id="authTabsContent">
                             <!-- Sign In Tab Content -->
                             <div class="tab-pane fade show active" id="signin" role="tabpanel" aria-labelledby="signin-tab">
-                                <form action="my-bookings.html">
+                                <p class="small text-muted" id="demoAccountInfo"></p>
+                                <div id="signInMessage" class="alert" role="alert" hidden></div>
+                                <form id="signInForm">
                                     <div class="mb-3">
-                                        <label for="signinIdentity" class="form-label fw-semibold text-muted">Full Name / University ID Number</label>
-                                        <input id="signinIdentity" type="text" class="form-control" placeholder="Full Name / University ID Number" required>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="signinEmail" class="form-label fw-semibold text-muted">Institutional Email (@auk.edu.kw)</label>
-                                        <input id="signinEmail" type="email" class="form-control" placeholder="Institutional Email (@auk.edu.kw)" required>
+                                        <label for="signinEmail" class="form-label fw-semibold text-muted">Email</label>
+                                        <input id="signinEmail" type="email" class="form-control" placeholder="name@auk.edu.kw" autocomplete="username" required>
                                     </div>
                                     <div class="mb-3">
                                         <label for="signinPassword" class="form-label fw-semibold text-muted">Password</label>
-                                        <input id="signinPassword" type="password" class="form-control" placeholder="Password" required>
+                                        <input id="signinPassword" type="password" class="form-control" placeholder="Password" autocomplete="current-password" required>
                                     </div>
-                                    <div class="mb-4">
-                                        <label for="signinRole" class="form-label fw-semibold text-muted">Role</label>
-                                        <select id="signinRole" class="form-select">
-                                            <option>Select Student</option>
-                                            <option>Select Faculty / Staff</option>
-                                            <option>Select Coordinator</option>
-                                        </select>
-                                    </div>
-                                    <button type="submit" class="btn btn-auk-gold w-100 py-2 fw-bold mb-3">Sign In with University ID</button>
+                                    <button type="submit" class="btn btn-auk-gold w-100 py-2 fw-bold mb-3">Sign In</button>
                                 </form>
 
-                                <!-- Hidden by default with Bootstrap 'd-none' -->
-                                <div class="mt-4 border-top pt-3 d-none" id="validationAlertsBox">
-                                    <h6 class="fw-bold text-danger">Validation Alerts</h6>
-                                    <div class="alert alert-danger p-2 small mb-0" role="alert">
-                                        <i class="bi bi-exclamation-triangle-fill me-2"></i>Invalid institutional domain. Please use @auk.edu.kw
-                                    </div>
-                                </div>
                             </div>
 
                             <!-- Sign Up Tab Content -->
                             <div class="tab-pane fade" id="signup" role="tabpanel" aria-labelledby="signup-tab">
-                                <form action="my-bookings.html">
+                                <div id="registerMessage" class="alert" role="alert" hidden></div>
+                                <form id="registerForm">
                                     <div class="mb-3">
                                         <label for="signupName" class="form-label fw-semibold text-muted">Full Name</label>
                                         <input id="signupName" type="text" class="form-control" placeholder="Full Name" required>
@@ -109,7 +99,7 @@
                                     </div>
                                     <div class="mb-3">
                                         <label for="signupPassword" class="form-label fw-semibold text-muted">Create Password</label>
-                                        <input id="signupPassword" type="password" class="form-control" placeholder="At least 6 characters" required>
+                                        <input id="signupPassword" type="password" class="form-control" placeholder="At least 6 characters" minlength="6" required>
                                     </div>
                                     <button type="submit" class="btn btn-auk-maroon w-100 py-2 fw-bold text-white mb-2">Complete Registration</button>
                                 </form>
@@ -135,5 +125,7 @@
 
     <!-- Bootstrap JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="data.js"></script>
+    <script src="auk.js"></script>
 </body>
 </html>

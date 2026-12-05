@@ -196,6 +196,18 @@ body {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
+.event-card-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.event-card-heading .card-title {
+    width: 100%;
+}
+
 .badge-available {
     background-color: #D4EDDA;
     color: #155724;
@@ -210,6 +222,11 @@ body {
     font-weight: 600;
     padding: 0.4rem 0.8rem;
     border-radius: 30px;
+}
+
+.event-card-heading .badge-available,
+.event-card-heading .badge-full {
+    max-width: 100%;
 }
 
 .progress {
@@ -262,6 +279,11 @@ body {
     box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
 
+.auk-modal-header {
+    background-color: var(--auk-maroon);
+    color: white;
+}
+
 /* Small utilities used by the HTML pages. */
 .tracking-wider {
     letter-spacing: 0.08em;
@@ -275,9 +297,11 @@ body {
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
 
-/* Prevent long event names from breaking compact cards on smaller screens. */
+/* Keep event-title wrapping between words while allowing the heading to shrink. */
 .card-title {
-    overflow-wrap: anywhere;
+    min-width: 0;
+    overflow-wrap: normal;
+    word-break: normal;
 }
 
 @media (max-width: 576px) {
